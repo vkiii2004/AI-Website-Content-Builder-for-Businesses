@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useEditorStore } from '../store/editorStore.js';
-import { api } from '../api/client.js';
+import { api, apiUrl } from '../api/client.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { SitePreview } from '../components/preview/SitePreview.jsx';
 import { SectionInspector } from '../components/editor/SectionInspector.jsx';
@@ -208,7 +208,7 @@ export default function EditorPage() {
   }
 
   async function downloadExport() {
-    const res = await fetch(`/api/projects/${projectId}/export.html`, {
+    const res = await fetch(apiUrl(`/projects/${projectId}/export.html`), {
       headers: { Authorization: `Bearer ${token}` },
     });
     const blob = await res.blob();
