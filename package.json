@@ -1,0 +1,19 @@
+{
+  "name": "ai-website-builder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MERN AI-powered website builder for small businesses",
+  "scripts": {
+    "install:all": "npm install && cd server && npm install && cd ../client && npm install",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd server && npm run dev",
+    "client": "cd client && npm run dev",
+    "build": "cd client && npm run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "dependencies": {
+    "groq-sdk": "^1.2.0"
+  }
+}
