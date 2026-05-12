@@ -9,7 +9,18 @@ import aiRoutes from './routes/ai.js';
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-app.use(cors({ origin: ['http://localhost:5173', 'http://127.0.0.1:5173'], credentials: true }));
+const defaultOrigins = [
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  'https://ai-website-content-builder-for-busi.vercel.app',
+];
+const clientOrigins = (process.env.CLIENT_ORIGINS || defaultOrigins.join(','))
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean);
+const origins = clientOrigins.length ? clientOrigins : defaultOrigins;
+const corsOrigin = origins.length === 1 ? origins[0] : origins;
+app.use(cors({ origin: corsOrigin, credentials: true }));
 app.use(express.json({ limit: '2mb' }));
 
 app.use('/api/auth', authRoutes);
